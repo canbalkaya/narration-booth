@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=1280, height=720" />
+	<title>A day of light (demo film)</title>
+	<!-- the demo film for examples/demo: rendered with HyperFrames, `npx hyperframes render -o ../film.mp4` -->
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+	<style>
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		html, body { width: 1280px; height: 720px; overflow: hidden; background: #0d1018; }
+		#root { position: relative; width: 1280px; height: 720px; overflow: hidden; font-family: Georgia, "Times New Roman", serif; color: #f6efe4; }
+		.sky { position: absolute; inset: 0; }
+		#dawn { background: linear-gradient(180deg, #121a2e 0%, #3b3a5a 55%, #c98a6b 100%); }
+		#noon { background: linear-gradient(180deg, #5e8fc7 0%, #a9c7e3 60%, #f1dfb8 100%); opacity: 0; }
+		#dusk { background: linear-gradient(180deg, #1b1533 0%, #5a2f55 50%, #e07a4f 100%); opacity: 0; }
+		#sun { position: absolute; left: 0; top: 0; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; background: radial-gradient(circle, #fff6dc 0%, #ffd98a 32%, rgba(255, 190, 110, 0.35) 52%, rgba(255, 170, 90, 0) 70%); }
+		#ground { position: absolute; left: 0; right: 0; top: 520px; bottom: 0; background: linear-gradient(180deg, #171a22, #0c0e13); }
+		#ground::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255, 240, 220, 0.35); }
+		.hill { position: absolute; bottom: 200px; border-radius: 50% 50% 0 0; background: #14171f; }
+		#h1 { left: -120px; width: 760px; height: 150px; }
+		#h2 { left: 520px; width: 940px; height: 110px; background: #11141b; }
+		.title { position: absolute; left: 80px; bottom: 64px; font-size: 92px; letter-spacing: -0.02em; opacity: 0; }
+		.time { position: absolute; left: 84px; bottom: 176px; font: 500 20px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.12em; color: rgba(246, 239, 228, 0.7); opacity: 0; }
+	</style>
+</head>
+<body>
+	<div id="root" data-composition-id="main" data-start="0" data-duration="31" data-width="1280" data-height="720">
+		<div class="sky" id="dawn"></div>
+		<div class="sky" id="noon"></div>
+		<div class="sky" id="dusk"></div>
+		<div id="sun"></div>
+		<div class="hill" id="h1"></div>
+		<div class="hill" id="h2"></div>
+		<div id="ground"></div>
+		<p class="time" id="t1">06:12</p><p class="title" id="w1">Morning</p>
+		<p class="time" id="t2">12:00</p><p class="title" id="w2">Noon</p>
+		<p class="time" id="t3">19:40</p><p class="title" id="w3">Evening</p>
+	</div>
+	<script>
+		const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } });
+		// the sun rises on the left, peaks at noon, sets on the right
+		const sun = { a: 0 };
+		const place = () => { const a = sun.a, x = 140 + a * 1000, y = 560 - Math.sin(a * Math.PI) * 430; gsap.set("#sun", { x, y }); };
+		place();
+		tl.to(sun, { a: 1, duration: 31, onUpdate: place }, 0);
+		tl.to("#noon", { opacity: 1, duration: 6, ease: "sine.inOut" }, 7);
+		tl.to("#dusk", { opacity: 1, duration: 6, ease: "sine.inOut" }, 18);
+		tl.to("#noon", { opacity: 0, duration: 2 }, 24);
+		const show = (w, t, from, to) => {
+			tl.fromTo([w, t], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" }, from);
+			tl.to([w, t], { opacity: 0, duration: 1, ease: "power1.in" }, to);
+		};
+		show("#w1", "#t1", 0.4, 12.2);
+		show("#w2", "#t2", 13.2, 19.2);
+		show("#w3", "#t3", 20.0, 30.0);
+		window.__timelines = window.__timelines || {};
+		window.__timelines["main"] = tl;
+	</script>
+</body>
+</html>

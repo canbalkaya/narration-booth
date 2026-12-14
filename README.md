@@ -2,7 +2,7 @@
 
 Record a film's voiceover in the browser. The film plays muted, the script follows the picture line by line, and the microphone is saved as a lossless WAV while you read.
 
-![Narration Booth recording a line: the film above, the line to read below with its direction note, the level meter and the recording clock in the header](docs/booth.png)
+![Narration Booth recording the demo: the film above, the line to read below with its beats and direction note, the level meter and the recording clock in the header](docs/booth.png)
 
 - **The film as a guide.** Each line appears a moment before its cue in the film and lights up when the picture reaches it. A thin bar shows how long the reference read took, so you can see the pace without being held to it.
 - **Retakes without stopping.** Press ← to restart the line on screen (or go back to the one before it) and read it again. The take keeps everything; your editing step keeps the last read.
@@ -14,7 +14,8 @@ No dependencies: Node 20 or later and a browser (Safari, Chrome, or the Codz Bro
 ## Run it
 
 ```sh
-node server.mjs path/to/session.json            # http://localhost:4317
+node server.mjs examples/demo/session.json      # try it: a 31-second demo film and five lines
+node server.mjs path/to/session.json            # your own film, at http://localhost:4317
 node server.mjs path/to/session.json --port 5000
 ```
 
@@ -51,6 +52,8 @@ When the film ends, the booth waits two quiet seconds and saves the take. The sa
 - `· · ·` in a line is drawn as a dim beat.
 - `next` is shown after saving, with `{file}` replaced by the take's path.
 - The session is read again on every request, so edits show up when you reload the page.
+
+The demo film is rendered from `examples/demo/film/index.html` with [HyperFrames](https://hyperframes.heygen.com).
 
 ## What a take is
 

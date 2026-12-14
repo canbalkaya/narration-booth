@@ -1,0 +1,21 @@
+{
+	"title": "A day of light (demo)",
+	"video": "film.mp4",
+	"out": "takes",
+	"lead": 1.2,
+	"tips": [
+		"The quietest, softest room you have. Fans and notifications off.",
+		"The mic a hand-span (15–20 cm) from your mouth, at the same distance throughout.",
+		"Speak so the meter peaks in yellow now and then, never red.",
+		"The film is a guide, not a click track. Space pauses it for a breath.",
+		"A mistake? Press ← and read the line again. The take keeps everything.",
+		"At the end, stay quiet. The take saves itself when the film ends."
+	],
+	"cards": [
+		{ "id": "line-1", "text": "Every morning, the light comes back a little earlier.", "note": "Calm and unhurried.", "at": 1.4, "end": 5.2 },
+		{ "id": "line-2", "text": "It finds the window, · · · the table, · · · the open notebook.", "note": "A short pause at each beat.", "at": 6.6, "end": 11.6 },
+		{ "id": "line-3", "text": "By noon it's everywhere, and the day belongs to the work.", "note": "", "at": 13.6, "end": 18.2 },
+		{ "id": "line-4", "text": "In the evening it leaves the way it came: slowly, then all at once.", "note": "Slow down toward the end.", "at": 20.2, "end": 25.4 },
+		{ "id": "line-5", "text": "Then the room is quiet again.", "note": "Land it, then stay quiet: the take saves itself when the film ends.", "at": 26.8, "end": 29.0 }
+	]
+}

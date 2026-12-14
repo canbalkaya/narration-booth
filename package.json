@@ -1,0 +1,10 @@
+{
+	"name": "narration-booth",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Record a film's voiceover in the browser while the film plays.",
+	"type": "module",
+	"bin": { "narration-booth": "server.mjs" },
+	"scripts": { "start": "node server.mjs" },
+	"engines": { "node": ">=20" }
+}

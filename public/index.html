@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Narration Booth</title>
+	<link rel="stylesheet" href="/booth.css" />
+</head>
+<body>
+	<header>
+		<div class="title"><b id="title">Narration Booth</b><span id="state" class="state">Getting ready</span></div>
+		<div class="controls">
+			<button id="enable" class="ghost">Turn on the microphone</button>
+			<select id="mic" hidden aria-label="Microphone"></select>
+			<div class="meter" id="meter" hidden title="Input level"><div id="level"></div><span id="peak">–∞</span></div>
+			<label class="sound" title="Plays the film's own soundtrack. Use headphones while recording."><input type="checkbox" id="sound" /> Film sound</label>
+			<span id="clock" class="clock" hidden>0:00</span>
+			<button id="rec" class="rec" disabled><span class="dot"></span><span id="rec-label">Record</span></button>
+		</div>
+	</header>
+	<div class="bar"><div id="progress"></div></div>
+	<main>
+		<section class="screen">
+			<div class="stage">
+				<video id="film" playsinline muted preload="auto"></video>
+				<div id="count" class="count" hidden><b id="count-n">3</b><span>Room tone. Stay quiet.</span></div>
+			</div>
+		</section>
+		<section id="prompt" class="prompt">
+			<div id="tips" class="tips"></div>
+			<div id="card" class="card" hidden>
+				<p id="note" class="note"></p>
+				<p id="line" class="line"></p>
+				<div class="pace"><div id="pace"></div></div>
+				<p id="next" class="next"></p>
+			</div>
+			<div id="hint" class="hint" hidden></div>
+		</section>
+		<section id="done" class="done" hidden>
+			<h2 id="done-title">Saved</h2>
+			<audio id="take" controls preload="auto"></audio>
+			<p class="path"><span>File</span><code id="done-file"></code></p>
+			<p class="path" id="done-next-row" hidden><span>Next</span><code id="done-next"></code><button id="copy" class="ghost">Copy</button></p>
+			<p class="actions"><button id="again" class="ghost">Record another take</button></p>
+		</section>
+	</main>
+	<footer>
+		<span><kbd>R</kbd> record / stop</span>
+		<span><kbd>Space</kbd> play / pause the film</span>
+		<span><kbd>←</kbd> retake the line</span>
+		<span><kbd>→</kbd> next line</span>
+	</footer>
+	<script type="module" src="/booth.js"></script>
+</body>
+</html>

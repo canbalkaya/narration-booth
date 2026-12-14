@@ -1,7 +1,8 @@
 {
 	"name": "narration-booth",
-	"version": "0.1.0",
-	"private": true,
+	"version": "1.0.0",
+	"license": "MIT",
+	"repository": "github:canbalkaya/narration-booth",
 	"description": "Record a film's voiceover in the browser while the film plays.",
 	"type": "module",
 	"bin": { "narration-booth": "server.mjs" },

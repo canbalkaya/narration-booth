@@ -2,6 +2,8 @@
 
 Record a film's voiceover in the browser. The film plays muted, the script follows the picture line by line, and the microphone is saved as a lossless WAV while you read.
 
+![Narration Booth recording a line: the film above, the line to read below with its direction note, the level meter and the recording clock in the header](docs/booth.png)
+
 - **The film as a guide.** Each line appears a moment before its cue in the film and lights up when the picture reaches it. A thin bar shows how long the reference read took, so you can see the pace without being held to it.
 - **Retakes without stopping.** Press ← to restart the line on screen (or go back to the one before it) and read it again. The take keeps everything; your editing step keeps the last read.
 - **Nothing to lose.** The take streams to disk every half second while you record. If the tab closes or the server stops, the audio so far is still written out.
@@ -53,3 +55,7 @@ When the film ends, the booth waits two quiet seconds and saves the take. The sa
 ## What a take is
 
 Each take is `take-YYYYMMDD-HHMMSS.wav` with a `.json` beside it: the sample rate, the length, and every action with its time in the recording and in the film (start, retake, skip, pause, play). The markers are a record of the session; an editing step can use them, but doesn't have to.
+
+## License
+
+MIT
